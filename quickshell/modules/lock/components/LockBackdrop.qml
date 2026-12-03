@@ -9,6 +9,8 @@ Item {
 
     required property var screen
 
+    readonly property bool live: Wallpaper.isScene(WallpaperLayout.currentFor(root.screen?.name ?? ""))
+
     Rectangle {
         id: shot
 
@@ -39,5 +41,15 @@ Item {
 
         color: Colours.surface
         opacity: Appearance.lock.backgroundDim
+    }
+
+    Loader {
+        anchors.fill: parent
+
+        active: root.live
+        opacity: Appearance.lock.sceneOpacity
+        sourceComponent: MatrixRain {
+            running: !PowerSource.onBattery
+        }
     }
 }

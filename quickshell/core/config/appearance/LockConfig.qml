@@ -20,6 +20,7 @@ QtObject {
     readonly property int fieldTopMargin: 40
     readonly property real blur: 1.0
     readonly property int blurMax: 64
+    readonly property real sceneOpacity: 0.3
     readonly property real backgroundDim: 0.35
     readonly property int logoSize: 100
     readonly property real logoOpacity: 0.25

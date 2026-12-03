@@ -18,6 +18,7 @@ Singleton {
     property string current: ""
     property string committed: ""
     property var paths: []
+    property var scenes: []
 
     function set(path: string): void {
         if (!path || path === root.committed)
@@ -41,19 +42,30 @@ Singleton {
         return Paths.basename(path);
     }
 
-    function query(search: string): var {
+    function query(search: string, live: bool): var {
+        const pool = root.paths.filter(path => root.isScene(path) === live);
         if (!search)
-            return root.paths;
+            return pool;
 
-        return root.paths.filter(path => Str.contains(root.name(path), search));
+        return pool.filter(path => Str.contains(root.name(path), search));
     }
 
     function isImage(path: string): bool {
         return Appearance.wallpaper.extensions.includes(Paths.extension(path));
     }
 
+    function stem(path: string): string {
+        return path.slice(0, path.lastIndexOf("."));
+    }
+
+    function isScene(path: string): bool {
+        return root.scenes.includes(root.stem(path));
+    }
+
     function apply(payload: string): void {
-        root.paths = payload.trim().split("\n").map(line => line.trim()).filter(line => line.length > 0 && root.isImage(line)).sort();
+        const lines = payload.trim().split("\n").map(line => line.trim()).filter(line => line.length > 0);
+        root.scenes = lines.filter(line => Paths.extension(line) === Appearance.wallpaper.sceneExtension).map(line => root.stem(line));
+        root.paths = lines.filter(line => root.isImage(line)).sort();
         root.fallback();
     }
 

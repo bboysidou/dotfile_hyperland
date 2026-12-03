@@ -31,6 +31,7 @@ StyledRect {
         }
 
         StyledText {
+            visible: root.letter !== ""
             text: Appearance.launcher.fitKeyTemplate.arg(root.letter)
             color: root.active ? Colours.surface : Colours.textMuted
             opacity: Appearance.launcher.fitKeyOpacity

@@ -13,6 +13,7 @@ Singleton {
     property bool opened: false
     property string mode: LauncherMode.apps
     property string search: ""
+    property string wallpaperTab: WallpaperTab.still
 
     readonly property bool wallpaperMode: root.mode === LauncherMode.wallpapers
     readonly property bool themeMode: root.mode === LauncherMode.themes
@@ -43,6 +44,7 @@ Singleton {
     function enterWallpapers(query: string): void {
         Wallpaper.refresh();
         WallpaperLayout.target = Monitors.focused;
+        root.wallpaperTab = Wallpaper.isScene(WallpaperLayout.committedFor(WallpaperLayout.target)) ? WallpaperTab.live : WallpaperTab.still;
         root.mode = LauncherMode.wallpapers;
         root.search = query;
     }
@@ -124,6 +126,11 @@ Singleton {
     function chordWallpaper(key: int, path: string): bool {
         if (!root.wallpaperMode)
             return false;
+
+        if (key === Appearance.launcher.tabKey) {
+            root.wallpaperTab = root.wallpaperTab === WallpaperTab.live ? WallpaperTab.still : WallpaperTab.live;
+            return true;
+        }
 
         if (key === Appearance.launcher.linkKey) {
             WallpaperLayout.setLinked(!WallpaperLayout.linked);

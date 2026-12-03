@@ -14,7 +14,7 @@ RevealCard {
 
     readonly property int carouselItemWidth: Appearance.launcher.wallpaperItemWidth + Appearance.launcher.wallpaperItemPadding * 2
     readonly property bool carouselMode: LauncherState.wallpaperMode || LauncherState.themeMode
-    readonly property int carouselCount: LauncherState.themeMode ? Theme.query(LauncherState.search).length : Wallpaper.query(LauncherState.search).length
+    readonly property int carouselCount: LauncherState.themeMode ? Theme.query(LauncherState.search).length : Wallpaper.query(LauncherState.search, LauncherState.wallpaperTab === WallpaperTab.live).length
 
     readonly property int carouselItems: {
         const available = (root.parent?.width ?? 0) - Appearance.launcher.padding * 2;
@@ -83,17 +83,26 @@ RevealCard {
         origin: Corner.topRight
     }
 
-    ColumnLayout {
+    GridLayout {
         id: layout
+
+        columns: 1
+        rowSpacing: Appearance.launcher.spacing
 
         anchors.fill: parent
         anchors.margins: Appearance.launcher.padding
 
-        spacing: Appearance.launcher.spacing
+        WallpaperTabs {
+            Layout.row: 0
+            Layout.alignment: Qt.AlignHCenter
+
+            visible: LauncherState.wallpaperMode
+        }
 
         TextField {
             id: field
 
+            Layout.row: LauncherState.wallpaperMode ? 6 : 1
             Layout.fillWidth: true
 
             placeholder: LauncherState.clipboardMode ? Appearance.clipboard.placeholder : LauncherState.themeMode ? Appearance.launcher.themePlaceholder : LauncherState.wallpaperMode ? Appearance.launcher.wallpaperPlaceholder : Appearance.launcher.placeholder
@@ -122,6 +131,7 @@ RevealCard {
         AnimLoader {
             id: content
 
+            Layout.row: 2
             Layout.fillWidth: true
             Layout.preferredHeight: item?.implicitHeight ?? 0
 
@@ -129,19 +139,29 @@ RevealCard {
         }
 
         ScreenBar {
+            Layout.row: 3
             Layout.alignment: Qt.AlignHCenter
 
             visible: LauncherState.wallpaperMode && Quickshell.screens.length > 1
         }
 
         FitBar {
+            Layout.row: 4
             Layout.alignment: Qt.AlignHCenter
 
-            visible: LauncherState.wallpaperMode && path !== ""
+            visible: LauncherState.wallpaperMode && LauncherState.wallpaperTab === WallpaperTab.still && path !== ""
             path: LauncherState.wallpaperMode ? content.item?.selected ?? "" : ""
         }
 
+        SceneOptions {
+            Layout.row: 5
+            Layout.fillWidth: true
+
+            visible: LauncherState.wallpaperMode && LauncherState.wallpaperTab === WallpaperTab.live
+        }
+
         StyledText {
+            Layout.row: 7
             Layout.alignment: Qt.AlignHCenter
 
             visible: LauncherState.clipboardMode && Clipboard.entries.length > 0
@@ -168,6 +188,7 @@ RevealCard {
         WallpaperStrip {
             search: LauncherState.search
             visibleItems: root.carouselItems
+            live: LauncherState.wallpaperTab === WallpaperTab.live
 
             onActivated: path => LauncherState.activateWallpaper(path)
         }

@@ -24,6 +24,7 @@ Scope {
             readonly property string wanted: WallpaperLayout.currentFor(panel.modelData.name)
             readonly property bool covered: Monitors.covered(panel.modelData)
             readonly property bool obscured: panel.covered || Lock.locked
+            readonly property bool live: Wallpaper.isScene(panel.wanted) && !panel.obscured && !Monitors.occupied(panel.modelData) && !PowerSource.onBattery
             property bool mapped: false
 
             function swap(): void {
@@ -87,6 +88,13 @@ Scope {
                         }
                     }
                 }
+            }
+
+            Loader {
+                anchors.fill: parent
+
+                active: panel.live
+                sourceComponent: MatrixRain {}
             }
         }
     }

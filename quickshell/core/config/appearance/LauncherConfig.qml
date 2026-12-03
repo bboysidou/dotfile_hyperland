@@ -29,6 +29,21 @@ QtObject {
     readonly property real wallpaperSideScale: 0.8
     readonly property real wallpaperAspect: 0.5625
     readonly property int fitSpacing: 8
+    readonly property string tabStillLabel: "Static"
+    readonly property string tabLiveLabel: "Live"
+    readonly property int tabKey: Qt.Key_L
+    readonly property int sceneLabelWidth: 70
+    readonly property int sceneRoundTo: 100
+    readonly property int sceneValueWidth: 44
+    readonly property int sceneRowSpacing: 8
+    readonly property string sceneResetLabel: "Reset"
+    readonly property string sceneSpeedLabel: "Speed"
+    readonly property string sceneTrailLabel: "Length"
+    readonly property string sceneSizeLabel: "Size"
+    readonly property string sceneDensityLabel: "Density"
+    readonly property string sceneChangeLabel: "Flicker"
+    readonly property string sceneColourLabel: "Colours"
+    readonly property string sceneGlyphsLabel: "Glyphs"
     readonly property int fitChipHeight: 30
     readonly property int fitChipPadding: 14
     readonly property int fitChipGap: 6
