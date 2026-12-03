@@ -19,6 +19,7 @@ Singleton {
     property string committed: ""
     property var paths: []
     property var scenes: []
+    property var videos: []
 
     function set(path: string): void {
         if (!path || path === root.committed)
@@ -43,7 +44,7 @@ Singleton {
     }
 
     function query(search: string, live: bool): var {
-        const pool = root.paths.filter(path => root.isScene(path) === live);
+        const pool = root.paths.filter(path => root.isLive(path) === live);
         if (!search)
             return pool;
 
@@ -62,10 +63,27 @@ Singleton {
         return root.scenes.includes(root.stem(path));
     }
 
+    function isVideo(path: string): bool {
+        return root.videos.includes(root.stem(path));
+    }
+
+    function isLive(path: string): bool {
+        return root.isScene(path) || root.isVideo(path) || Appearance.wallpaper.animatedExtensions.includes(Paths.extension(path));
+    }
+
+    function videoSource(path: string): string {
+        return `${root.stem(path)}.${Appearance.wallpaper.videoExtension}`;
+    }
+
     function apply(payload: string): void {
         const lines = payload.trim().split("\n").map(line => line.trim()).filter(line => line.length > 0);
         root.scenes = lines.filter(line => Paths.extension(line) === Appearance.wallpaper.sceneExtension).map(line => root.stem(line));
+        root.videos = lines.filter(line => Paths.extension(line) === Appearance.wallpaper.videoExtension).map(line => root.stem(line));
         root.paths = lines.filter(line => root.isImage(line)).sort();
+        const stills = root.paths.map(path => root.stem(path));
+        const unstilled = root.videos.filter(stem => !stills.includes(stem));
+        if (unstilled.length > 0)
+            stillMaker.make(unstilled);
         root.fallback();
     }
 
@@ -102,6 +120,17 @@ Singleton {
         stdout: StdioCollector {
             onStreamFinished: root.apply(text)
         }
+    }
+
+    Process {
+        id: stillMaker
+
+        function make(stems: var): void {
+            stillMaker.command = ["sh", "-c", `for stem in "$@"; do ffmpeg -y -loglevel error -ss ${Appearance.wallpaper.stillSeek} -i "$stem.${Appearance.wallpaper.videoExtension}" -frames:v 1 -vf scale=${Appearance.wallpaper.stillWidth}:-2 "$stem.${Appearance.wallpaper.stillExtension}"; done`, "sh"].concat(stems);
+            stillMaker.running = true;
+        }
+
+        onExited: root.refresh()
     }
 
     Process {

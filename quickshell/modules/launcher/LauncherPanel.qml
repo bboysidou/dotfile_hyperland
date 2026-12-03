@@ -22,7 +22,7 @@ RevealCard {
         const shown = Math.min(fits, Appearance.launcher.wallpaperMax, root.carouselCount);
 
         if (shown === 2)
-            return 1;
+            return Math.min(fits, 3);
         if (shown > 1 && shown % 2 === 0)
             return shown - 1;
         return Math.max(0, shown);
@@ -157,7 +157,7 @@ RevealCard {
             Layout.row: 5
             Layout.fillWidth: true
 
-            visible: LauncherState.wallpaperMode && LauncherState.wallpaperTab === WallpaperTab.live
+            visible: LauncherState.wallpaperMode && LauncherState.wallpaperTab === WallpaperTab.live && Wallpaper.isScene(content.item?.selected ?? "")
         }
 
         StyledText {

@@ -44,7 +44,7 @@ Singleton {
     function enterWallpapers(query: string): void {
         Wallpaper.refresh();
         WallpaperLayout.target = Monitors.focused;
-        root.wallpaperTab = Wallpaper.isScene(WallpaperLayout.committedFor(WallpaperLayout.target)) ? WallpaperTab.live : WallpaperTab.still;
+        root.wallpaperTab = Wallpaper.isLive(WallpaperLayout.committedFor(WallpaperLayout.target)) ? WallpaperTab.live : WallpaperTab.still;
         root.mode = LauncherMode.wallpapers;
         root.search = query;
     }

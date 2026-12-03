@@ -8,7 +8,12 @@ QtObject {
     readonly property int fitSaveDebounce: 400
     readonly property int mapSettle: 1000
     readonly property var extensions: ["jpg", "jpeg", "png", "gif"]
+    readonly property var animatedExtensions: ["gif"]
     readonly property string sceneExtension: "scene"
+    readonly property string videoExtension: "mp4"
+    readonly property string stillExtension: "png"
+    readonly property int stillWidth: 1920
+    readonly property int stillSeek: 1
     readonly property string sceneStateFile: "wallpaper-scene.json"
     readonly property int sceneSaveDebounce: 400
     readonly property color sceneTeal: "#14B8A6"

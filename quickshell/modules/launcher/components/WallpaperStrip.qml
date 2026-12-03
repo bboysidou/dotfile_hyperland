@@ -12,6 +12,8 @@ PathView {
     property int visibleItems: 1
     property bool live: false
 
+    readonly property real inset: root.count === 2 ? root.itemWidth / 2 : 0
+
     readonly property var entries: Wallpaper.query(root.search, root.live)
     readonly property string selected: root.entries[root.currentIndex] ?? ""
     readonly property int itemWidth: Appearance.launcher.wallpaperItemWidth + Appearance.launcher.wallpaperItemPadding * 2
@@ -36,7 +38,7 @@ PathView {
 
     onLiveChanged: root.sync()
 
-    implicitWidth: Math.min(root.visibleItems, root.count) * root.itemWidth
+    implicitWidth: (root.count > 0 ? root.visibleItems : 0) * root.itemWidth
     implicitHeight: Appearance.launcher.wallpaperItemWidth * Appearance.launcher.wallpaperAspect + Appearance.launcher.wallpaperLabelSpacing + Appearance.launcher.wallpaperLabelHeight + Appearance.launcher.wallpaperItemPadding * 2
 
     pathItemCount: root.visibleItems
@@ -74,6 +76,7 @@ PathView {
     }
 
     path: Path {
+        startX: root.inset
         startY: root.height / 2
 
         PathAttribute {
@@ -89,7 +92,7 @@ PathView {
             value: 1
         }
         PathLine {
-            x: root.width
+            x: root.width - root.inset
             relativeY: 0
         }
     }
