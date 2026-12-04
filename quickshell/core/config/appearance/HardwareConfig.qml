@@ -10,13 +10,13 @@ QtObject {
     readonly property int switchTopMargin: 10
     readonly property int bodyTopMargin: 14
     readonly property int blockSpacing: 24
-    readonly property int titleSize: 15
+    readonly property int titleSize: 14
     readonly property int titleRuleHeight: 1
     readonly property real ruleOpacity: 0.35
 
     readonly property int rowHeight: 24
     readonly property int rowSpacing: 8
-    readonly property int rowIconWidth: 18
+    readonly property int rowIconWidth: 20
     readonly property int listIndent: 10
     readonly property int procNameWidth: 150
     readonly property int procValueWidth: 92

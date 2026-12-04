@@ -7,7 +7,7 @@ QtObject {
     readonly property int headerSpacing: 12
     readonly property int iconSize: 32
     readonly property int titleSize: 16
-    readonly property int bodySize: 13
+    readonly property int bodySize: 14
     readonly property int columns: 3
     readonly property int maxRows: 2
     readonly property int cellSpacing: 10
@@ -26,7 +26,7 @@ QtObject {
     readonly property int actionPaddingV: 6
     readonly property int actionPaddingH: 14
     readonly property int actionRounding: 10
-    readonly property int actionIconSize: 15
+    readonly property int actionIconSize: 16
     readonly property real disabledOpacity: 0.4
     readonly property real scaleFrom: 0.96
     readonly property int replyTimeout: 2

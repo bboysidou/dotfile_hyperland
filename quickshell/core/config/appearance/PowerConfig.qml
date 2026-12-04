@@ -7,14 +7,14 @@ QtObject {
     readonly property int tileSpacing: 24
     readonly property int tileIconSize: 52
     readonly property int tileBorderWidth: 2
-    readonly property int labelSize: 15
+    readonly property int labelSize: 14
     readonly property int labelSpacing: 14
     readonly property real selectedScale: 1.08
     readonly property int sectionSpacing: 48
     readonly property int headerSpacing: 6
     readonly property int clockSize: 64
     readonly property int uptimeSize: 16
-    readonly property int hintSize: 13
+    readonly property int hintSize: 12
     readonly property real hintOpacity: 0.9
     readonly property real blur: 1.0
     readonly property int blurMax: 64

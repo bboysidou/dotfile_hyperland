@@ -9,7 +9,7 @@ QtObject {
     readonly property int cardRounding: 12
     readonly property int cardSpacing: 8
     readonly property int headerSpacing: 14
-    readonly property int iconSize: 22
+    readonly property int iconSize: 20
     readonly property int iconWidth: 28
     readonly property int commandHeight: 28
     readonly property int commandPaddingH: 10

@@ -16,7 +16,7 @@ QtObject {
     readonly property int slotStep: 3
     readonly property int clockSize: 96
     readonly property int secondsSize: 34
-    readonly property int dateSize: 15
+    readonly property int dateSize: 14
     readonly property int clockSpacing: 6
     readonly property real orbitWidthRatio: 0.9
     readonly property real orbitHeightRatio: 0.62
@@ -30,17 +30,17 @@ QtObject {
     readonly property real depthScale: 0.18
     readonly property real depthFade: 0.45
     readonly property int pillTimeSize: 10
-    readonly property int pillGlyphSize: 18
-    readonly property int pillTempSize: 13
+    readonly property int pillGlyphSize: 16
+    readonly property int pillTempSize: 12
     readonly property int pillSpacing: 4
-    readonly property int dayNavSize: 13
+    readonly property int dayNavSize: 12
     readonly property real dayLetterSpacing: 2
     readonly property int tempSize: 92
     readonly property int conditionSize: 16
     readonly property int ringSize: 66
     readonly property real ringRadiusRatio: 0.44
     readonly property real ringThicknessRatio: 0.05
-    readonly property int ringValueSize: 13
+    readonly property int ringValueSize: 12
     readonly property int ringLabelSize: 10
     readonly property int ringSpacing: 8
     readonly property int ringRowSpacing: 24
@@ -51,7 +51,7 @@ QtObject {
     readonly property int agendaCardHeight: 96
     readonly property int agendaCardWidth: 300
     readonly property int agendaPadding: 16
-    readonly property int agendaTitleSize: 15
+    readonly property int agendaTitleSize: 14
     readonly property int agendaDetailSize: 12
     readonly property int agendaRuleWidth: 1
     readonly property int agendaSpacing: 6

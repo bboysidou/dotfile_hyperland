@@ -25,7 +25,7 @@ QtObject {
 
     readonly property int resultSpacing: 12
     readonly property int resultGlyphSize: 20
-    readonly property int resultValueSize: 22
+    readonly property int resultValueSize: 20
     readonly property int resultUnitSize: 12
     readonly property int resultLabelSize: 11
     readonly property int resultTextSpacing: 2
@@ -42,10 +42,10 @@ QtObject {
     readonly property int dialSpacing: 24
     readonly property int strokeWidth: 26
     readonly property int tickInset: 24
-    readonly property int tickSize: 13
+    readonly property int tickSize: 14
     readonly property int valueSize: 40
-    readonly property int unitSize: 13
-    readonly property int unitGlyphSize: 15
+    readonly property int unitSize: 14
+    readonly property int unitGlyphSize: 16
     readonly property int unitSpacing: 6
     readonly property int footerDrop: 16
     readonly property real downloadHueShift: 0.1

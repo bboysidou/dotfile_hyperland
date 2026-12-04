@@ -23,7 +23,7 @@ QtObject {
     readonly property int tickTopMargin: 10
     readonly property int buttonHeight: 46
     readonly property int buttonPadding: 24
-    readonly property int buttonIconSize: 18
+    readonly property int buttonIconSize: 20
     readonly property int buttonSpacing: 10
     readonly property int keepSeconds: 15
     readonly property int tickInterval: 1000
@@ -38,7 +38,7 @@ QtObject {
     readonly property int canvasPadding: 24
     readonly property int canvasRounding: 16
     readonly property int canvasMonitorRounding: 8
-    readonly property int canvasNameSize: 13
+    readonly property int canvasNameSize: 12
     readonly property int canvasDetailSize: 10
     readonly property int canvasBorder: 2
     readonly property real canvasDisabledOpacity: 0.35

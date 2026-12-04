@@ -10,8 +10,8 @@ QtObject {
     readonly property int textSpacing: 1
     readonly property int borderWidth: 1
     readonly property int activeBorderWidth: 2
-    readonly property int iconSize: 18
-    readonly property int nameSize: 13
+    readonly property int iconSize: 16
+    readonly property int nameSize: 14
     readonly property int detailSize: 11
     readonly property int muteSize: 24
     readonly property int percentWidth: 34

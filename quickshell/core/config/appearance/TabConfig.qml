@@ -6,7 +6,7 @@ QtObject {
     readonly property int paddingH: 16
     readonly property int iconSpacing: 8
     readonly property int rounding: 12
-    readonly property int iconSize: 15
+    readonly property int iconSize: 16
     readonly property int indicatorHeight: 3
     readonly property int indicatorRounding: 2
 }

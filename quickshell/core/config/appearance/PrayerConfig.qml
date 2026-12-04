@@ -30,7 +30,7 @@ QtObject {
     readonly property string notifyAppName: "Adhan Time"
     readonly property int urgentWindow: 20
 
-    readonly property int pillIconSize: 13
+    readonly property int pillIconSize: 12
     readonly property int dividerWidth: 1
     readonly property real dividerOpacity: 0.25
     readonly property int dividerHeight: 14

@@ -7,14 +7,14 @@ QtObject {
     readonly property int paneSpacing: 8
     readonly property int sectionHeaderHeight: 34
     readonly property int sectionHeaderSpacing: 10
-    readonly property int sectionIconSize: 18
+    readonly property int sectionIconSize: 20
     readonly property int sectionContentSpacing: 4
     readonly property int rowHeight: 34
     readonly property int rowPaddingV: 6
     readonly property int rowPaddingH: 10
     readonly property int rowSpacing: 10
     readonly property int rowRounding: 10
-    readonly property int iconSize: 18
+    readonly property int iconSize: 20
     readonly property int toggleWidth: 44
     readonly property int toggleHeight: 24
     readonly property int togglePadding: 4

@@ -32,7 +32,7 @@ QtObject {
     readonly property int cardPaddingV: 8
     readonly property int cardSpacing: 8
     readonly property int cardIconSize: 20
-    readonly property int cardNameSize: 13
+    readonly property int cardNameSize: 14
     readonly property int dotSize: 6
 
     readonly property int introHeaderDelay: 100

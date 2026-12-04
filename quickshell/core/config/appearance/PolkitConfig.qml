@@ -6,7 +6,7 @@ QtObject {
     readonly property int spacing: 12
     readonly property int iconSize: 32
     readonly property int titleSize: 16
-    readonly property int bodySize: 13
+    readonly property int bodySize: 14
     readonly property int fieldHeight: 40
     readonly property int fieldRounding: 1000
     readonly property int fieldPaddingH: 20

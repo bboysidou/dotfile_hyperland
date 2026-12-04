@@ -39,14 +39,14 @@ QtObject {
     readonly property real coreRingRadiusRatio: 0.4
     readonly property int sliderCardPadding: 14
     readonly property int sliderRowSpacing: 14
-    readonly property int sliderIconSize: 18
+    readonly property int sliderIconSize: 20
     readonly property int brightnessMin: 5
     readonly property int backlightDebounce: 30
     readonly property int backlightRefresh: 60
     readonly property int ddcDebounce: 250
     readonly property int actionHeight: 64
     readonly property int actionRounding: 14
-    readonly property int actionIconSize: 22
+    readonly property int actionIconSize: 20
     readonly property int actionSpacing: 8
     readonly property int cardRounding: 14
     readonly property string labelCharging: "CHARGING"

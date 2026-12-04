@@ -8,7 +8,7 @@ QtObject {
     readonly property int coreSize: 150
     readonly property int coreBorderWidth: 2
     readonly property int coreGlyphSize: 40
-    readonly property int coreLabelSize: 13
+    readonly property int coreLabelSize: 12
     readonly property int coreDetailSize: 11
     readonly property int coreTextSpacing: 4
     readonly property real coreHighlight: 1.15
@@ -43,7 +43,7 @@ QtObject {
     readonly property int nodeHeight: 48
     readonly property int nodeSpacing: 6
     readonly property int nodePaddingH: 10
-    readonly property int nodeGlyphSize: 18
+    readonly property int nodeGlyphSize: 20
     readonly property int nodeLabelSize: 12
     readonly property int nodeBadgeSize: 11
     readonly property int nodeEntryStep: 30

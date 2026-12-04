@@ -11,7 +11,7 @@ QtObject {
     readonly property int cardSpacing: 10
     readonly property int titleSize: 10
     readonly property real titleLetterSpacing: 1.2
-    readonly property int valueSize: 13
+    readonly property int valueSize: 14
     readonly property int detailSize: 11
     readonly property int iconSize: 16
 

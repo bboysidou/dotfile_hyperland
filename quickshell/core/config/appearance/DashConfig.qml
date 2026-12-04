@@ -16,8 +16,8 @@ QtObject {
     readonly property real cardLabelOpacity: 0.7
 
     readonly property int userAvatarSize: 62
-    readonly property int userAvatarIconSize: 34
-    readonly property int userNameSize: 19
+    readonly property int userAvatarIconSize: 32
+    readonly property int userNameSize: 20
     readonly property int userSpacing: 14
 
     readonly property int clockWidth: 214
@@ -55,7 +55,7 @@ QtObject {
 
     readonly property int mediaCardWidth: 218
     readonly property int mediaArtRounding: 12
-    readonly property int mediaControlSize: 19
+    readonly property int mediaControlSize: 20
     readonly property int mediaControlSpacing: 24
     readonly property int mediaTitleBudget: 190
     readonly property int mediaTitleMax: 24
@@ -104,7 +104,7 @@ QtObject {
     readonly property int perfHeroValueSize: 24
     readonly property int perfBarHeight: 8
     readonly property int perfRowSpacing: 8
-    readonly property int perfValueSize: 17
+    readonly property int perfValueSize: 16
     readonly property int tempWarning: 70
     readonly property int tempCritical: 85
     readonly property string tempTemplate: "%1\u00b0C"
@@ -122,8 +122,8 @@ QtObject {
     readonly property real backdropOpacity: 0.4
     readonly property real backdropScale: 1.6
     readonly property int seekSpacing: 6
-    readonly property int detailTitleSize: 23
-    readonly property int detailArtistSize: 15
+    readonly property int detailTitleSize: 24
+    readonly property int detailArtistSize: 14
     readonly property int detailAlbumSize: 12
     readonly property int detailTitleMax: 44
     readonly property int detailTitleBudget: 420

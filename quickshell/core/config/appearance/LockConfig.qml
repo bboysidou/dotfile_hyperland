@@ -8,8 +8,8 @@ QtObject {
     readonly property int clockWeight: Font.Normal
     readonly property int clockFontSize: 240
     readonly property int dateFontSize: 40
-    readonly property int greetingFontSize: 21
-    readonly property int identityFontSize: 15
+    readonly property int greetingFontSize: 20
+    readonly property int identityFontSize: 16
     readonly property int clockSpacing: -60
     readonly property int centreSpacing: 12
     readonly property int fieldWidth: 250
@@ -30,9 +30,9 @@ QtObject {
     readonly property int statusPaddingV: 6
     readonly property int statusPaddingH: 12
     readonly property int statusRounding: 12
-    readonly property int statusIconSize: 18
+    readonly property int statusIconSize: 20
     readonly property int statusFontSize: 16
-    readonly property int messageFontSize: 17
+    readonly property int messageFontSize: 16
     readonly property int messageTopMargin: 12
     readonly property int mediaMaxWidth: 320
     readonly property int faillockDeny: 10

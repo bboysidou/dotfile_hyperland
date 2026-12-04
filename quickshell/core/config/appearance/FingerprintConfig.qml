@@ -62,7 +62,7 @@ QtObject {
     readonly property int chipSpacing: 6
     readonly property int chipRowHeight: 34
     readonly property int messageSize: 16
-    readonly property int countSize: 13
+    readonly property int countSize: 12
     readonly property int confirmTimeout: 3000
     readonly property int glyphSize: 240
     readonly property int emptyGlyphSize: 200

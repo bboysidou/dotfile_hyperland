@@ -23,7 +23,7 @@ QtObject {
     readonly property int presetRounding: 8
     readonly property int presetSize: 12
     readonly property int sectionSpacing: 14
-    readonly property int titleSize: 15
+    readonly property int titleSize: 14
     readonly property int badgeSize: 11
     readonly property int badgePadding: 10
     readonly property int badgeHeight: 22

@@ -12,9 +12,9 @@ QtObject {
     readonly property int headingWeight: 2
 
     readonly property int headerSpacing: 12
-    readonly property int headerIconSize: 26
-    readonly property int titleSize: 22
-    readonly property int countSize: 13
+    readonly property int headerIconSize: 24
+    readonly property int titleSize: 20
+    readonly property int countSize: 12
     readonly property int headerBottomMargin: 24
 
     readonly property int sectionTitleSize: 12
@@ -23,7 +23,7 @@ QtObject {
 
     readonly property int rowHeight: 26
     readonly property int rowSpacingH: 14
-    readonly property int labelSize: 13
+    readonly property int labelSize: 14
     readonly property int chordSpacing: 4
     readonly property int chordMinWidth: 168
 
