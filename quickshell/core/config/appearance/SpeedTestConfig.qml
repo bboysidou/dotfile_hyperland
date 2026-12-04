@@ -39,9 +39,9 @@ QtObject {
     readonly property real span: 270
 
     readonly property int dialSize: 280
-    readonly property int dialSpacing: 18
+    readonly property int dialSpacing: 24
     readonly property int strokeWidth: 26
-    readonly property int tickInset: 26
+    readonly property int tickInset: 24
     readonly property int tickSize: 13
     readonly property int valueSize: 40
     readonly property int unitSize: 13

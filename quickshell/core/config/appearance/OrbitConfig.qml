@@ -14,7 +14,7 @@ QtObject {
     readonly property real coreHighlight: 1.15
     readonly property real coreBorderHighlight: 1.1
 
-    readonly property int glowInset: 30
+    readonly property int glowInset: 32
     readonly property real glowOpacity: 0.15
     readonly property int glowPeriod: 2000
     readonly property real glowScale: 1.1
@@ -86,8 +86,8 @@ QtObject {
 
     readonly property int strandInterval: 25
     readonly property int strandSteps: 22
-    readonly property int strandStartGap: 5
-    readonly property int strandEndGap: 26
+    readonly property int strandStartGap: 4
+    readonly property int strandEndGap: 24
     readonly property real strandFalloff: 420
     readonly property real strandCoreWidth: 1
     readonly property real strandCoreGain: 1.2

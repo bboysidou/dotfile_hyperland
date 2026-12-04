@@ -43,7 +43,7 @@ QtObject {
     readonly property int ringValueSize: 13
     readonly property int ringLabelSize: 10
     readonly property int ringSpacing: 8
-    readonly property int ringRowSpacing: 18
+    readonly property int ringRowSpacing: 24
     readonly property real windScaleMax: 20
     readonly property real feelsScaleMin: -10
     readonly property real feelsScaleMax: 45

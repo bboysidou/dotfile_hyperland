@@ -17,7 +17,7 @@ QtObject {
     readonly property int iconSize: 18
     readonly property int toggleWidth: 44
     readonly property int toggleHeight: 24
-    readonly property int togglePadding: 3
+    readonly property int togglePadding: 4
     readonly property int toggleThumbOff: 12
     readonly property int togglePressedGrow: 2
     readonly property int toggleBorderWidth: 2

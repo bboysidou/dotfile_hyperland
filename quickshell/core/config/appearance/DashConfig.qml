@@ -56,7 +56,7 @@ QtObject {
     readonly property int mediaCardWidth: 218
     readonly property int mediaArtRounding: 12
     readonly property int mediaControlSize: 19
-    readonly property int mediaControlSpacing: 18
+    readonly property int mediaControlSpacing: 24
     readonly property int mediaTitleBudget: 190
     readonly property int mediaTitleMax: 24
 
@@ -86,14 +86,14 @@ QtObject {
     readonly property real vinylLabelRatio: 0.35
     readonly property real vinylLabelX: 0.5095
     readonly property real vinylLabelY: 0.512
-    readonly property int visualiserGap: 9
+    readonly property int visualiserGap: 8
     readonly property int visualiserMagnitude: 30
     readonly property int visualiserMinBar: 3
     readonly property real visualiserBarWidthRatio: 0.55
 
     readonly property int transportSize: 20
     readonly property int transportPrimarySize: 26
-    readonly property int transportSpacing: 18
+    readonly property int transportSpacing: 24
     readonly property int sourceChipHeight: 28
     readonly property int sourceChipPaddingH: 12
     readonly property int sourceChipRounding: 14
@@ -103,7 +103,7 @@ QtObject {
     readonly property int perfHeroRingSize: 104
     readonly property int perfHeroValueSize: 24
     readonly property int perfBarHeight: 8
-    readonly property int perfRowSpacing: 7
+    readonly property int perfRowSpacing: 8
     readonly property int perfValueSize: 17
     readonly property int tempWarning: 70
     readonly property int tempCritical: 85
@@ -128,7 +128,7 @@ QtObject {
     readonly property int detailTitleMax: 44
     readonly property int detailTitleBudget: 420
     readonly property int detailControlSize: 26
-    readonly property int detailControlSpacing: 22
+    readonly property int detailControlSpacing: 24
     readonly property int selectorHeight: 30
     readonly property int selectorSpacing: 6
     readonly property int selectorPaddingH: 12

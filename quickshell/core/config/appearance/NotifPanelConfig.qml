@@ -16,7 +16,7 @@ QtObject {
     readonly property int countRollDuration: 420
 
     readonly property int chipPaddingH: 12
-    readonly property int chipPaddingV: 5
+    readonly property int chipPaddingV: 6
     readonly property int chipFontSize: 11
     readonly property int chipBorderWidth: 1
 

@@ -2,7 +2,7 @@ import QtQuick
 
 QtObject {
     readonly property int width: 1100
-    readonly property int padding: 28
+    readonly property int padding: 24
     readonly property real scaleFrom: 0.96
     readonly property int sectionSpacing: 24
     readonly property int chipSpacing: 8
@@ -22,7 +22,7 @@ QtObject {
     readonly property int sliderTopMargin: 8
     readonly property int tickTopMargin: 10
     readonly property int buttonHeight: 46
-    readonly property int buttonPadding: 26
+    readonly property int buttonPadding: 24
     readonly property int buttonIconSize: 18
     readonly property int buttonSpacing: 10
     readonly property int keepSeconds: 15

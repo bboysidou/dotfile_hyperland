@@ -62,7 +62,7 @@ QtObject {
     readonly property string conditionTemplate: "Health: %1"
     readonly property string ageYearsTemplate: "%1y %2m old"
     readonly property string ageMonthsTemplate: "%1 months old"
-    readonly property int calibrationMargin: 5
+    readonly property int calibrationMargin: 4
     readonly property string labelCalibrate: "Needs a full calibration cycle"
 
     readonly property int chargerInterval: 5000

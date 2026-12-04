@@ -9,7 +9,7 @@ QtObject {
     readonly property int actionSize: 18
     readonly property int switchTopMargin: 10
     readonly property int bodyTopMargin: 14
-    readonly property int blockSpacing: 18
+    readonly property int blockSpacing: 24
     readonly property int titleSize: 15
     readonly property int titleRuleHeight: 1
     readonly property real ruleOpacity: 0.35
@@ -43,10 +43,10 @@ QtObject {
     readonly property int kbPerMb: 1024
     readonly property int nsPerMs: 1000000
 
-    readonly property int artPadding: 18
+    readonly property int artPadding: 24
     readonly property int pinLength: 9
     readonly property int pinThickness: 2
-    readonly property int pinGap: 7
+    readonly property int pinGap: 8
     readonly property int outlineWidth: 2
     readonly property int outlineRounding: 6
     readonly property int dotPitch: 4
@@ -55,7 +55,7 @@ QtObject {
     readonly property int dieRounding: 4
     readonly property int dieInset: 16
     readonly property int cellRounding: 4
-    readonly property int cellSpacing: 9
+    readonly property int cellSpacing: 8
     readonly property int cellBorderWidth: 1
     readonly property real cellFillOpacity: 0.35
     readonly property int dieBorderWidth: 1
@@ -81,7 +81,7 @@ QtObject {
     readonly property int gpuChipWidth: 30
     readonly property int gpuChipHeight: 34
     readonly property int gpuChipSpacing: 10
-    readonly property int gpuChipGap: 22
+    readonly property int gpuChipGap: 24
     readonly property int gpuIconSize: 14
 
     readonly property int dimmArtHeight: 130
@@ -89,7 +89,7 @@ QtObject {
     readonly property int dimmNotchOffset: 30
     readonly property int dimmPins: 40
     readonly property int dimmPinHeight: 18
-    readonly property int dimmPinSpacing: 3
+    readonly property int dimmPinSpacing: 4
     readonly property real dimmKeyPosition: 0.42
     readonly property int dimmSegments: 36
     readonly property int dimmSegmentHeight: 22

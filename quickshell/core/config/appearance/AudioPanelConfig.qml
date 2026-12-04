@@ -7,7 +7,7 @@ QtObject {
     readonly property int orbRingInset: 6
     readonly property int orbGlowInset: 10
     readonly property int orbRingWidth: 2
-    readonly property int orbFillInset: 3
+    readonly property int orbFillInset: 4
     readonly property real orbRingOpacity: 0.55
     readonly property real orbGlowOpacity: 0.08
     readonly property real orbWaveAmplitude: 6

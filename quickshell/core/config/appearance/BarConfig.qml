@@ -10,7 +10,7 @@ QtObject {
     readonly property int pillPaddingV: 2
     readonly property int pillPaddingH: 8
     readonly property int pillMarginRight: 10
-    readonly property int workspaceMarginLeft: 7
+    readonly property int workspaceMarginLeft: 8
     readonly property int workspaceMarginRight: 14
     readonly property int workspacesMinimum: 9
     readonly property int workspacePillSize: 16
@@ -24,8 +24,8 @@ QtObject {
     readonly property int workspaceStaggerDelay: 100
     readonly property int workspaceWheelThreshold: 120
     readonly property int workspaceWheelReset: 200
-    readonly property int archMarginLeft: 5
-    readonly property int archMarginRight: 7
+    readonly property int archMarginLeft: 4
+    readonly property int archMarginRight: 8
     readonly property int ringSize: 16
     readonly property real ringRadiusRatio: 0.4
     readonly property real ringThicknessRatio: 0.16

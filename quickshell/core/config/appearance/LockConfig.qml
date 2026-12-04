@@ -16,8 +16,8 @@ QtObject {
     readonly property int fieldHeight: 60
     readonly property int fieldRounding: 1000
     readonly property int fieldBorderWidth: 2
-    readonly property int fieldPaddingH: 30
-    readonly property int fieldTopMargin: 40
+    readonly property int fieldPaddingH: 32
+    readonly property int fieldTopMargin: 48
     readonly property real blur: 1.0
     readonly property int blurMax: 64
     readonly property real sceneOpacity: 0.3

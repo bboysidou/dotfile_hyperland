@@ -7,7 +7,7 @@ QtObject {
     readonly property int padding: 32
     readonly property int columnCount: 3
     readonly property int columnSpacing: 32
-    readonly property int sectionSpacing: 22
+    readonly property int sectionSpacing: 24
     readonly property int rowSpacing: 4
     readonly property int headingWeight: 2
 
@@ -27,8 +27,8 @@ QtObject {
     readonly property int chordSpacing: 4
     readonly property int chordMinWidth: 168
 
-    readonly property int capPaddingH: 7
-    readonly property int capPaddingV: 3
+    readonly property int capPaddingH: 8
+    readonly property int capPaddingV: 4
     readonly property int capRounding: 6
     readonly property int capBorderWidth: 1
     readonly property int capFontSize: 11

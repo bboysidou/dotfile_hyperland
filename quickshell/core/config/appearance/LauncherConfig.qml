@@ -5,7 +5,7 @@ QtObject {
     readonly property int padding: 20
     readonly property int spacing: 10
     readonly property int visibleRows: 8
-    readonly property int rowSpacing: 5
+    readonly property int rowSpacing: 4
     readonly property int rowPaddingV: 6
     readonly property int rowPaddingH: 10
     readonly property int rowContentSpacing: 10
