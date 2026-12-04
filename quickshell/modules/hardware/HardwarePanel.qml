@@ -76,14 +76,17 @@ Panel {
             options: [
                 {
                     key: HardwareSection.cpu,
+                    icon: Icons.cpu,
                     label: Appearance.hardware.labelCpu
                 },
                 {
                     key: HardwareSection.gpu,
+                    icon: Icons.gpu,
                     label: Appearance.hardware.labelGpu
                 },
                 {
                     key: HardwareSection.memory,
+                    icon: Icons.memory,
                     label: Appearance.hardware.labelMemory
                 }
             ]

@@ -195,14 +195,17 @@ Panel {
             options: [
                 {
                     key: NotifSection.all,
+                    icon: Icons.clipboard,
                     label: Appearance.notifPanel.labelAll
                 },
                 {
                     key: NotifSection.unread,
+                    icon: Icons.notifNormal,
                     label: Appearance.notifPanel.labelUnread
                 },
                 {
                     key: NotifSection.critical,
+                    icon: Icons.notifCritical,
                     label: Appearance.notifPanel.labelCritical
                 }
             ]

@@ -169,14 +169,17 @@ Panel {
             options: [
                 {
                     key: AudioSection.outputs,
+                    icon: Icons.speaker,
                     label: Appearance.audioPanel.labelOutputs
                 },
                 {
                     key: AudioSection.inputs,
+                    icon: Icons.microphone,
                     label: Appearance.audioPanel.labelInputs
                 },
                 {
                     key: AudioSection.streams,
+                    icon: Icons.equalizer,
                     label: Appearance.audioPanel.labelStreams
                 }
             ]

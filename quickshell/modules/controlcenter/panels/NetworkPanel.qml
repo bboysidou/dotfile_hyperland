@@ -28,11 +28,13 @@ Panel {
     readonly property var tabs: [
         {
             key: NetworkSection.networks,
+            icon: Icons.ethernet,
             label: Appearance.speedTest.labelNetworks,
             accent: Colours.network
         },
         {
             key: NetworkSection.speedTest,
+            icon: Icons.speedometer,
             label: Appearance.speedTest.labelSpeedTest,
             accent: Colours.accent
         }
