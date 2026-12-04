@@ -34,7 +34,7 @@ Singleton {
     }
 
     function apply(initial: bool): void {
-        if (!root.loaded || (root.onBattery && LowPower.automatic))
+        if (!Battery.available || !root.loaded || (root.onBattery && LowPower.automatic))
             return;
 
         let wanted = root.chosen[root.source];
@@ -49,7 +49,7 @@ Singleton {
     }
 
     function remember(): void {
-        if (!root.loaded || LowPower.automatic || root.chosen[root.source] === PowerProfiles.profile)
+        if (!Battery.available || !root.loaded || LowPower.automatic || root.chosen[root.source] === PowerProfiles.profile)
             return;
 
         const next = Object.assign({}, root.chosen);
@@ -73,7 +73,7 @@ Singleton {
     onOnBatteryChanged: root.apply(false)
 
     Connections {
-        target: PowerProfiles
+        target: Battery.available ? PowerProfiles : null
 
         function onProfileChanged(): void {
             root.remember();

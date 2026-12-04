@@ -24,6 +24,8 @@ Singleton {
     readonly property bool decorated: root.enabled || UPower.onBattery
 
     function sync(): void {
+        if (!Battery.available)
+            return;
         if (PowerProfiles.profile === PowerProfile.PowerSaver)
             root.setEnabled(true);
         else if (UPower.onBattery)
@@ -116,7 +118,7 @@ Singleton {
     }
 
     Connections {
-        target: PowerProfiles
+        target: Battery.available ? PowerProfiles : null
 
         function onProfileChanged(): void {
             if (PowerProfiles.profile !== PowerProfile.PowerSaver)

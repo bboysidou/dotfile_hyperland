@@ -56,6 +56,8 @@ ColumnLayout {
     ]
 
     readonly property string profile: {
+        if (!Battery.available)
+            return root.config.profileBalanced;
         if (LowPower.enabled)
             return root.config.profileSaver;
         if (PowerProfiles.profile === PowerProfile.Performance)
@@ -81,7 +83,7 @@ ColumnLayout {
             label: root.config.profileTemplate.arg(Icons.leaf).arg(root.config.labelSaver),
             value: PowerProfile.PowerSaver
         }
-    ].filter(entry => entry.value !== PowerProfile.Performance || PowerProfiles.hasPerformanceProfile)
+    ].filter(entry => Battery.available && (entry.value !== PowerProfile.Performance || PowerProfiles.hasPerformanceProfile))
 
     signal triggered(string action)
 
@@ -208,6 +210,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.preferredHeight: lowPower.implicitHeight + root.config.sliderCardPadding * 2
 
+        visible: Battery.available
         radius: root.config.cardRounding
         color: Colours.elevated
 
@@ -262,6 +265,7 @@ ColumnLayout {
     SegmentBar {
         Layout.fillWidth: true
 
+        visible: Battery.available
         options: root.profiles
         current: root.profile
 
