@@ -1,3 +1,4 @@
+import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
@@ -6,6 +7,17 @@ import qs.core.enums
 import qs.modules.screenshot.components
 
 Scope {
+    id: root
+
+    readonly property int maxDelaySeconds: 60
+    readonly property int msPerSecond: 1000
+
+    Timer {
+        id: delay
+
+        onTriggered: ScreenshotState.open(ScreenshotMode.all)
+    }
+
     GlobalShortcut {
         appid: Ids.appid
         name: "screenshot"
@@ -76,6 +88,24 @@ Scope {
         function preview(path: string): string {
             PreviewState.show(path);
             return IpcStatus.open;
+        }
+
+        function colorPick(): string {
+            ShotState.run(ShotAction.color);
+            return IpcStatus.started;
+        }
+
+        function qr(): string {
+            ShotState.run(ShotAction.qr);
+            return IpcStatus.started;
+        }
+
+        function delayed(seconds: int): string {
+            if (seconds < 1 || seconds > root.maxDelaySeconds)
+                return IpcStatus.invalid;
+            delay.interval = seconds * root.msPerSecond;
+            delay.restart();
+            return IpcStatus.started;
         }
 
         function fullscreen(): string {

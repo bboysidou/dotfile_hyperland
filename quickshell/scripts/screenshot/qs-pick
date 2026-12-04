@@ -1,0 +1,53 @@
+#!/bin/sh
+set -u
+
+APP=Screenshot
+BODY_MAX=200
+TMP_PREFIX=qs-pick
+
+notify() {
+    notify-send -a "$APP" "$@"
+}
+
+need() {
+    command -v "$1" >/dev/null 2>&1 && return 0
+    notify -u critical "Missing $1" "Install the $2 package"
+    exit 1
+}
+
+escape() {
+    printf '%s' "$1" | cut -c1-"$BODY_MAX" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'
+}
+
+pick_color() {
+    need hyprpicker hyprpicker
+    need wl-copy wl-clipboard
+    hex=$(hyprpicker -f hex) || exit 0
+    [ -n "$hex" ] || exit 0
+    printf '%s' "$hex" | wl-copy
+    notify "Color copied" "$hex"
+}
+
+read_qr() {
+    need slurp slurp
+    need grim grim
+    need zbarimg zbar
+    need wl-copy wl-clipboard
+    region=$(slurp) || exit 0
+    img=$(mktemp "${XDG_RUNTIME_DIR:-/tmp}/$TMP_PREFIX.XXXXXX.png") || exit 1
+    trap 'rm -f "$img"' EXIT
+    grim -g "$region" "$img" || exit 1
+    text=$(zbarimg -q --raw "$img" 2>/dev/null)
+    [ -n "$text" ] || { notify "No QR code found"; exit 3; }
+    printf '%s' "$text" | wl-copy
+    notify "QR copied" "$(escape "$text")"
+}
+
+case "${1:-}" in
+    color) pick_color ;;
+    qr) read_qr ;;
+    *)
+        echo "usage: qs-pick color|qr" >&2
+        exit 2
+        ;;
+esac

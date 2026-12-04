@@ -101,6 +101,7 @@ Singleton {
     readonly property string screenshotCopy: 'wl-copy --type image/png < "$1" >/dev/null 2>&1'
     readonly property var screenshotReveal: ["dbus-send", "--session", "--type=method_call", "--dest=org.freedesktop.FileManager1", "/org/freedesktop/FileManager1", "org.freedesktop.FileManager1.ShowItems"]
     readonly property var screenshotTrash: ["gio", "trash"]
+    readonly property string pickTool: `${Quickshell.shellDir}/scripts/screenshot/qs-pick`
     readonly property var editorCopied: ["notify-send", "-a", "Screenshot"]
     readonly property var screenshotFailed: ["notify-send", "-u", "critical"]
     readonly property var screenshotDiscard: ["rm", "-f"]

@@ -44,12 +44,14 @@ Panel {
         const config = Appearance.speedTest;
         if (SpeedTest.error !== "")
             return SpeedTest.error;
+        if (SpeedTest.phase === SpeedPhase.ping)
+            return config.labelMeasuring.arg(config.labelLatency.toLowerCase());
         if (SpeedTest.phase === SpeedPhase.down)
             return config.labelMeasuring.arg(config.labelDownload.toLowerCase());
         if (SpeedTest.phase === SpeedPhase.up)
             return config.labelMeasuring.arg(config.labelUpload.toLowerCase());
         if (SpeedTest.phase === SpeedPhase.done)
-            return config.labelSource;
+            return SpeedTest.source;
         return config.labelIdle;
     }
 

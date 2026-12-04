@@ -24,5 +24,9 @@ QtObject {
     readonly property string fullscreenSubtitle: "All monitors in one image"
     readonly property string monitorLabel: "Monitor"
     readonly property string monitorSubtitle: "Click a monitor to capture it"
+    readonly property string qrLabel: "QR code"
+    readonly property string qrSubtitle: "Scan a code, content copied to clipboard"
+    readonly property string colorLabel: "Color picker"
+    readonly property string colorSubtitle: "Pick a pixel, hex copied to clipboard"
     readonly property string ocrSubtitle: "Region to text, copied to clipboard"
 }

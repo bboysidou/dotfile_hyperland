@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+SHELL_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+PROBE_TIMEOUT=35
+PROBE_PASS="Configuration Loaded"
+failures=0
+
+section() { printf '\n:: %s\n' "$1"; }
+fail() { failures=$((failures + 1)); printf '   FAIL %s\n' "$1"; }
+
+section "shellcheck"
+while IFS= read -r file; do
+  head -n 1 "$file" | grep -qE 'sh|bash' || continue
+  shellcheck -S warning "$file" || fail "$file"
+done < <(find "$SHELL_DIR/scripts" -type f ! -name '*.rules' ! -name '*.service' ! -name '*.py')
+
+section "python"
+while IFS= read -r file; do
+  head -n 1 "$file" | grep -q python || continue
+  python3 -I -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' "$file" || fail "$file"
+done < <(find "$SHELL_DIR/scripts" -type f)
+
+section "systemd unit"
+for unit in "$SHELL_DIR"/scripts/*/*.service; do
+  [[ -e "$unit" ]] && { systemd-analyze security --offline=true "$unit" --no-pager | tail -n 1; }
+done
+
+section "QML load probe"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+cp -a "$SHELL_DIR" "$work/tree"
+probeOut="$(XDG_STATE_HOME="$work/state" timeout "$PROBE_TIMEOUT" qs -p "$work/tree/probe.qml" 2>&1)"
+if grep -a "$PROBE_PASS" <<<"$probeOut"; then
+  grep -aE 'ERROR|ReferenceError|TypeError' <<<"$probeOut" && fail "probe reported errors"
+else
+  fail "probe did not print: $PROBE_PASS"
+fi
+
+section "result"
+((failures == 0)) && echo "   all checks passed" || echo "   ${failures} check(s) failed"
+exit $((failures > 0))

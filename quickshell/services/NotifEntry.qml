@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell.Services.Notifications
+import qs.core.config
 import qs.core.helpers
 
 QtObject {
@@ -52,6 +53,8 @@ QtObject {
         function onClosed(reason: int): void {
             root.notification = null;
             root.avatar = "";
+            if (root.image.startsWith(Appearance.notif.transientImagePrefix))
+                root.image = "";
         }
     }
 

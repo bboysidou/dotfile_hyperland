@@ -27,6 +27,8 @@ LAST_RUN_FILE="$STATE_DIR/last-run"
 LOG_DIR="$STATE_DIR/logs"
 LOG_KEEP=15
 PACMAN_LOG="/var/log/pacman.log"
+PACMAN_DB_LOCK="/var/lib/pacman/db.lck"
+RUN_LOCK_FILE="$STATE_DIR/run.lock"
 PACMAN_CACHE="/var/cache/pacman/pkg"
 DEFAULT_DIFFPROG="nvim -d"
 CRITICAL_PACKAGES='^(linux(-lts|-zen|-hardened)?(-headers)?|linux-firmware.*|systemd|glibc|mesa|nvidia.*|hyprland|quickshell.*|pacman|grub|mkinitcpio|archlinux-keyring|sudo|pam)$'
@@ -251,7 +253,7 @@ lineCount() {
 
 toolStatus() {
   local tool list=()
-  for tool in gum reflector yay snapper paccache checkupdates pacdiff fakeroot python3 tmux script; do
+  for tool in gum reflector yay snapper paccache checkupdates arch-audit pacdiff fakeroot python3 tmux script; do
     if command -v "$tool" >/dev/null; then
       list+=("${C_GREEN}${tool}${C_RESET}")
     else
@@ -274,8 +276,18 @@ startBackground() {
   ok "holding ${INHIBIT_WHAT} inhibitor (pid ${inhibitPid})"
 }
 
+guardConcurrency() {
+  mkdir -p "$STATE_DIR"
+  exec {runLockFd}>"$RUN_LOCK_FILE"
+  flock -n "$runLockFd" || die "another sys-update run is already in progress"
+  [[ -e "$PACMAN_DB_LOCK" ]] || return 0
+  pgrep -x pacman >/dev/null && die "pacman is running (${PACMAN_DB_LOCK} is held)"
+  warn "stale ${PACMAN_DB_LOCK} with no pacman running; remove it with: sudo rm ${PACMAN_DB_LOCK}"
+}
+
 stepPreflight() {
   local freeGib
+  guardConcurrency
   info "host" "$(uname -n)"
   info "running kernel" "$(uname -r)"
   info "uptime" "$(uptime -p)"
@@ -430,6 +442,15 @@ fetchRepoUpdates() {
   esac
 }
 
+securityFixes() {
+  command -v arch-audit >/dev/null || return 0
+  local fixes
+  fixes="$(arch-audit -u --color never 2>/dev/null)"
+  [[ -n "$fixes" ]] || return 0
+  printf '\n   %ssecurity advisories fixed by this update:%s\n' "$C_YELLOW$C_BOLD" "$C_RESET"
+  sed 's/^/   /' <<<"$fixes"
+}
+
 stepPreview() {
   local repo="" aur="" repoCount=0 aurCount=0 critical
   say "Checking official repositories (checkupdates, temporary database copy)"
@@ -450,6 +471,7 @@ stepPreview() {
   fi
   critical="$(printf '%s\n%s\n' "$repo" "$aur" | awk 'NF {print $1}' | grep -E "$CRITICAL_PACKAGES" | paste -sd' ')"
   [[ -n "$critical" ]] && printf '\n   %scritical packages in this update:%s %s\n' "$C_RED$C_BOLD" "$C_RESET" "$critical"
+  securityFixes
   if ((repoCount + aurCount == 0)); then
     nothingToUpgrade=1
     ok "system is up to date"

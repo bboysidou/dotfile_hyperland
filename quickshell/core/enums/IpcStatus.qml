@@ -9,4 +9,5 @@ Singleton {
     readonly property string started: "started"
     readonly property string rescanning: "rescanning"
     readonly property string busy: "busy"
+    readonly property string invalid: "invalid"
 }

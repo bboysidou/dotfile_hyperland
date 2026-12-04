@@ -42,6 +42,8 @@ Singleton {
     readonly property string shotRegion: "\uDB80\uDD9E"
     readonly property string shotFullscreen: "\uDB83\uDE51"
     readonly property string shotOcr: "\uDB84\uDD3A"
+    readonly property string shotColor: "\uDB80\uDE0A"
+    readonly property string shotQr: "\uDB81\uDC33"
     readonly property string editSelect: "\uDB80\uDDBF"
     readonly property string editArrow: "\uDB80\uDC5C"
     readonly property string editLine: "\uDB81\uDD5E"

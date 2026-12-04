@@ -7,7 +7,13 @@ QtObject {
     readonly property string labelUpload: "Upload"
     readonly property var units: ["Kbps", "Mbps", "Gbps"]
     readonly property string gigaSuffix: "G"
-    readonly property string labelSource: "fast.com"
+    readonly property string labelLatency: "Latency"
+    readonly property string labelJitter: "Jitter"
+    readonly property string labelBloat: "Bufferbloat"
+    readonly property string labelPrevious: "Previous"
+    readonly property string unitMs: "ms"
+    readonly property string historyFile: "speedtest.json"
+    readonly property int historyKeep: 20
     readonly property string labelMeasuring: "Measuring %1..."
     readonly property string labelFailed: "Speed test failed"
     readonly property string labelIdle: "Ready"

@@ -10,11 +10,25 @@ upload_chunk_bytes=$((32 * 1024 * 1024))
 fast_token="YXNkZmFzZGxmbnNkYWZoYXNkZmhrYWxm"
 fast_api="https://api.fast.com/netflix/speedtest/v2?https=true&token=${fast_token}&urlCount=${url_count}"
 
+cf_down_bytes=50000000
+cf_down="https://speed.cloudflare.com/__down?bytes=${cf_down_bytes}"
+cf_up="https://speed.cloudflare.com/__up"
+ping_count=10
+ping_interval=0.2
+ping_wait=2
+load_ping_interval=0.5
+
 case "$direction" in
+    ping)
+        out=$(ping -q -c "$ping_count" -i "$ping_interval" -W "$ping_wait" "$probe" 2>/dev/null | awk -F'[ /]+' '/^rtt|^round-trip/ { printf "%.1f %.1f\n", $7, $10 }')
+        [[ -n $out ]] || { echo "No reply from $probe" >&2; exit 1; }
+        echo "$out"
+        exit 0
+        ;;
     down) counter=rx_bytes ;;
     up) counter=tx_bytes ;;
     *)
-        echo "usage: net_speedtest.sh down|up [seconds]" >&2
+        echo "usage: net_speedtest.sh ping|down|up [seconds]" >&2
         exit 2
         ;;
 esac
@@ -34,14 +48,22 @@ fi
 
 mapfile -t urls < <(curl -fsS --max-time 10 "$fast_api" 2>/dev/null | jq -r '.targets[]?.url // empty' 2>/dev/null)
 
+source_name=fast.com
 if (( ${#urls[@]} == 0 )); then
-    echo "Could not reach fast.com" >&2
-    exit 1
+    source_name=cloudflare
+    if [[ $direction == down ]]; then urls=("$cf_down"); else urls=("$cf_up"); fi
+    curl -fsS --max-time 5 -o /dev/null "${cf_down%=*}=1" 2>/dev/null || { echo "Could not reach fast.com or Cloudflare" >&2; exit 1; }
 fi
+echo "S$source_name"
 
 workers=()
+pingLog=$(mktemp)
+ping -n -i "$load_ping_interval" -W "$ping_wait" "$probe" > "$pingLog" 2>/dev/null &
+pinger=$!
 
 cleanup() {
+    kill "$pinger" 2>/dev/null
+    rm -f "$pingLog"
     local pid
     for pid in "${workers[@]}"; do
         pkill -TERM -P "$pid" 2>/dev/null
@@ -98,3 +120,6 @@ for (( second = 0; second < duration; second++ )); do
     before=$after
     started=$now
 done
+
+kill "$pinger" 2>/dev/null
+awk -F'time=' '/time=/ { split($2, t, " "); sum += t[1]; n++ } END { if (n) printf "L%.1f\n", sum / n }' "$pingLog"

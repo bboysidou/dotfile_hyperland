@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import qs.core.config
+import qs.core.constants
 import qs.core.enums
 
 Singleton {
@@ -36,6 +37,18 @@ Singleton {
             icon: Icons.shotOcr,
             label: Appearance.shot.ocrLabel,
             subtitle: Appearance.shot.ocrSubtitle
+        },
+        {
+            action: ShotAction.color,
+            icon: Icons.shotColor,
+            label: Appearance.shot.colorLabel,
+            subtitle: Appearance.shot.colorSubtitle
+        },
+        {
+            action: ShotAction.qr,
+            icon: Icons.shotQr,
+            label: Appearance.shot.qrLabel,
+            subtitle: Appearance.shot.qrSubtitle
         }
     ]
 
@@ -85,6 +98,10 @@ Singleton {
             ScreenshotState.open(ScreenshotMode.all);
         else if (action === ShotAction.ocr)
             ScreenshotState.read();
+        else if (action === ShotAction.color)
+            Quickshell.execDetached([Commands.pickTool, "color"]);
+        else if (action === ShotAction.qr)
+            Quickshell.execDetached([Commands.pickTool, "qr"]);
     }
 
     Timer {

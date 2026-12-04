@@ -23,6 +23,12 @@ RestrictAddressFamilies=AF_UNIX
 RestrictNamespaces=yes
 RestrictRealtime=yes
 LockPersonality=yes
+ProtectProc=invisible
+ProcSubset=pid
+PrivateDevices=yes
+RestrictSUIDSGID=yes
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
 MemoryDenyWriteExecute=yes
 SystemCallArchitectures=native
 

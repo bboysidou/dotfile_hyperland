@@ -3,9 +3,11 @@ import glob
 import json
 import os
 import re
+import shutil
 import sqlite3
 import sys
-from urllib.parse import quote, urlsplit
+import tempfile
+from urllib.parse import urlsplit
 
 PROFILE_ROOTS = {
     "zen": ["~/.zen", "~/.config/zen"],
@@ -15,6 +17,7 @@ PROFILE_ROOTS = {
 }
 SESSION = "sessionstore-backups/recovery.jsonlz4"
 MOZLZ4_HEADER = 12
+SIDECARS = ("", "-wal", "-shm")
 ALLOW = 1
 ICON_TARGET = 64
 SVG_WIDTH = 65535
@@ -74,11 +77,11 @@ def newest_profile(browser):
     return os.path.dirname(os.path.dirname(max(sessions, key=os.path.getmtime)))
 
 
-def allowed_hosts(profile):
+def allowed_hosts(profile, scratch):
     path = os.path.join(profile, "permissions.sqlite")
     if not os.path.exists(path):
         return []
-    db = open_db(path)
+    db = open_db(path, scratch)
     try:
         rows = db.execute("SELECT origin FROM moz_perms WHERE type = 'desktop-notification' AND permission = ?", (ALLOW,)).fetchall()
     finally:
@@ -100,15 +103,18 @@ def open_tabs(profile):
     return tabs
 
 
-def open_db(path):
-    return sqlite3.connect(f"file:{quote(path)}?immutable=1", uri=True)
+def open_db(path, scratch):
+    for suffix in SIDECARS:
+        if os.path.exists(path + suffix):
+            shutil.copy2(path + suffix, os.path.join(scratch, os.path.basename(path) + suffix))
+    return sqlite3.connect(os.path.join(scratch, os.path.basename(path)))
 
 
-def extract_icon(profile, host, cache):
+def extract_icon(profile, host, cache, scratch):
     path = os.path.join(profile, "favicons.sqlite")
     if not cache or not os.path.exists(path):
         return ""
-    db = open_db(path)
+    db = open_db(path, scratch)
     try:
         rows = db.execute(ICON_QUERY, (f"https://{host}/%", f"http://{host}/%")).fetchall()
     finally:
@@ -122,6 +128,13 @@ def extract_icon(profile, host, cache):
     with open(target, "wb") as handle:
         handle.write(data)
     return target
+
+
+def icon_or_empty(profile, host, cache, scratch):
+    try:
+        return extract_icon(profile, host, cache, scratch)
+    except (OSError, sqlite3.Error):
+        return ""
 
 
 def fold(text):
@@ -147,17 +160,15 @@ def main():
     if not profile:
         return
     try:
-        allowed = allowed_hosts(profile)
-        tabs = open_tabs(profile) if allowed else []
+        with tempfile.TemporaryDirectory() as scratch:
+            allowed = allowed_hosts(profile, scratch)
+            tabs = open_tabs(profile) if allowed else []
+            host = pick(allowed, tabs, sys.argv[2])
+            icon = icon_or_empty(profile, host, sys.argv[3] if len(sys.argv) > 3 else "", scratch) if host else ""
     except (OSError, ValueError, IndexError, sqlite3.Error):
         return
-    host = pick(allowed, tabs, sys.argv[2])
     if not host:
         return
-    try:
-        icon = extract_icon(profile, host, sys.argv[3] if len(sys.argv) > 3 else "")
-    except (OSError, sqlite3.Error):
-        icon = ""
     print(f"{host}\t{icon}")
 
 
