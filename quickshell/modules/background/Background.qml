@@ -25,7 +25,7 @@ Scope {
             readonly property bool covered: Monitors.covered(panel.modelData)
             readonly property bool obscured: panel.covered || Lock.locked
             readonly property bool idle: !panel.obscured && !Monitors.occupied(panel.modelData) && !PowerSource.onBattery
-            readonly property bool live: Wallpaper.isScene(panel.wanted) && panel.idle
+            readonly property bool scene: Wallpaper.isScene(panel.wanted) && !panel.obscured
             readonly property bool playing: Wallpaper.isVideo(panel.wanted) && panel.idle
             property bool mapped: false
 
@@ -95,8 +95,10 @@ Scope {
             Loader {
                 anchors.fill: parent
 
-                active: panel.live
-                sourceComponent: MatrixRain {}
+                active: panel.scene
+                sourceComponent: MatrixRain {
+                    running: panel.idle
+                }
             }
 
             Loader {
