@@ -26,6 +26,7 @@ QtObject {
     readonly property int workspaceWheelReset: 200
     readonly property int archMarginLeft: 4
     readonly property int archMarginRight: 8
+    readonly property int archIconSize: 20
     readonly property int ringSize: 16
     readonly property real ringRadiusRatio: 0.4
     readonly property real ringThicknessRatio: 0.16

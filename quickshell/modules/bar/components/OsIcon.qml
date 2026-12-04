@@ -19,6 +19,7 @@ Icon {
     Layout.bottomMargin: root.vertical ? Appearance.bar.archMarginRight : 0
 
     text: Icons.arch
+    font.pixelSize: Appearance.bar.archIconSize
     color: Colours.textBright
 
     MouseArea {
