@@ -39,7 +39,7 @@ ShaderEffect {
         id: atlas
 
         source: Qt.resolvedUrl("../shaders/glyph_atlas.png")
-        mipmap: true
+        mipmap: false
         visible: false
     }
 
