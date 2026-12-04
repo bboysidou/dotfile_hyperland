@@ -16,6 +16,7 @@ Pill {
     onClicked: ControlState.toggle(ControlSection.bluetooth)
 
     Icon {
+        font.pixelSize: Appearance.bar.iconSize
         text: Bt.enabled ? Icons.bluetooth : Icons.bluetoothDisabled
     }
 

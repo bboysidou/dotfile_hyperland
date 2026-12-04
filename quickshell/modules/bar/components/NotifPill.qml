@@ -15,6 +15,7 @@ Pill {
     onClicked: ControlState.toggle(ControlSection.notifications)
 
     Icon {
+        font.pixelSize: Appearance.bar.iconSize
         text: Icons.notifNormal
     }
 

@@ -16,6 +16,7 @@ Pill {
     onSecondaryClicked: Idle.set("enabled", !Idle.enabled)
 
     Icon {
+        font.pixelSize: Appearance.bar.iconSize
         text: Idle.enabled ? Icons.sleep : Icons.coffee
         color: Idle.enabled ? Colours.text : Colours.accent
     }

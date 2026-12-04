@@ -16,6 +16,7 @@ Pill {
     onClicked: ControlState.toggle(ControlSection.network)
 
     Icon {
+        font.pixelSize: Appearance.bar.iconSize
         text: Net.glyph
     }
 }

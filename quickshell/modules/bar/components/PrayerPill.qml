@@ -31,7 +31,7 @@ Pill {
     Icon {
         text: Icons.prayersTab
         color: Prayer.urgent ? Colours.critical : Colours.textMuted
-        font.pixelSize: Appearance.prayer.pillIconSize
+        font.pixelSize: Appearance.bar.iconSize
     }
 
     StyledText {

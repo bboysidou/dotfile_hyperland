@@ -15,6 +15,7 @@ Pill {
     onClicked: UpdatesState.toggle()
 
     Icon {
+        font.pixelSize: Appearance.bar.iconSize
         text: Icons.updates
         color: Colours.accent
     }

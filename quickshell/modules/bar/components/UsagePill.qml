@@ -14,7 +14,7 @@ Pill {
     required property color ringColour
     required property string section
     property var launchCommand: []
-    property int glyphSize: Appearance.font.size.normal
+    property int glyphSize: Appearance.bar.iconSize
 
     readonly property color stateColour: Tone.usage(root.percent, Colours.text)
     readonly property color stateRingColour: Tone.usage(root.percent, root.ringColour)

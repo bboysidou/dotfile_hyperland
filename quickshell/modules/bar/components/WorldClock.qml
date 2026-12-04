@@ -44,6 +44,7 @@ MouseArea {
         columnSpacing: Appearance.spacing.small
 
         Icon {
+            font.pixelSize: Appearance.bar.iconSize
             Layout.alignment: Qt.AlignCenter
 
             text: Icons.clock

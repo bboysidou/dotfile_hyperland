@@ -6,7 +6,7 @@ import qs.services
 UsagePill {
     visible: GpuStats.available
     glyph: Icons.gpu
-    glyphSize: Appearance.font.size.large
+    glyphSize: Appearance.bar.iconSize
     percent: GpuStats.busyPercent
     ringColour: Colours.gpu
     section: HardwareSection.gpu

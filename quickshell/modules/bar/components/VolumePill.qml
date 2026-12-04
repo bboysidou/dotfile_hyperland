@@ -23,6 +23,7 @@ Pill {
     }
 
     Icon {
+        font.pixelSize: Appearance.bar.iconSize
         text: Glyphs.volume(Audio.percent, Audio.muted)
     }
 

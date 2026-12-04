@@ -5,5 +5,5 @@ QtObject {
     readonly property int tiny: 1
     readonly property int small: 2
     readonly property int normal: 8
-    readonly property int large: 15
+    readonly property int large: 16
 }

@@ -28,6 +28,7 @@ Pill {
     onClicked: Launch.app(Commands.mouseSettings)
 
     Icon {
+        font.pixelSize: Appearance.bar.iconSize
         text: Glyphs.mouse(MouseBattery.charging)
         color: root.stateColour
     }
@@ -38,6 +39,7 @@ Pill {
     }
 
     Icon {
+        font.pixelSize: Appearance.bar.iconSize
         text: Glyphs.batteryRamp(MouseBattery.percent, MouseBattery.charging)
         color: root.stateColour
     }

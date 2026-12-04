@@ -28,6 +28,7 @@ Pill {
     onClicked: ControlState.toggle(ControlSection.power)
 
     Icon {
+        font.pixelSize: Appearance.bar.iconSize
         text: Glyphs.batteryRamp(Battery.percent, Battery.charging)
         color: root.stateColour
     }
