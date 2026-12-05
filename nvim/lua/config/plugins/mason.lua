@@ -56,7 +56,7 @@ return {
         "sql-formatter",
         "sqlfluff",
       },
-      auto_update = true,
+      auto_update = false,
       run_on_start = true,
     })
   end,
