@@ -9,7 +9,7 @@ hl.config({
         gaps_out    = 2,
         border_size = 3,
         col = {
-            active_border   = { colors = { colors.borderActive, colors.cyan }, angle = 45 },
+            active_border   = colors.borderActive,
             inactive_border = colors.borderInactive,
         },
         layout = "master",
