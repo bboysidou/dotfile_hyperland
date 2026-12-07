@@ -60,7 +60,14 @@ keymap.set("n", "<leader>ft", "<cmd>TodoTelescope<cr>") -- list TODOs comments
 -- buffers
 keymap.set({ "n", "v", "i" }, "<A-l>", "<CMD>bnext<CR>") -- cycle through buffers
 keymap.set({ "n", "v", "i" }, "<A-h>", "<CMD>bprevious<CR>") -- cycle through buffers
-keymap.set({ "n", "v", "i" }, "<A-a>", "<CMD>%bdelete|edit #|bdelete #<CR>") -- close all other buffers
+keymap.set({ "n", "v", "i" }, "<A-a>", function() -- close all other buffers, keep the current one untouched
+	local current = vim.api.nvim_get_current_buf()
+	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+		if buf ~= current and vim.bo[buf].buflisted then
+			pcall(vim.api.nvim_buf_delete, buf, {})
+		end
+	end
+end)
 keymap.set({ "n", "v", "i" }, "<leader>q", ":bdelete<CR>")
 
 -- harpoon
